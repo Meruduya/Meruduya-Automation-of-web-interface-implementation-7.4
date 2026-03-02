@@ -5,15 +5,18 @@ const checkTitleContains = async (expected) => {
   expect(title).toContain(expected);
 };
 
+beforeEach(async () => {
+  page = await browser.newPage();
+}, 15000);
+
+afterEach(async () => {
+  await page.close();
+});
+
 describe("Github page tests", () => {
   beforeEach(async () => {
-    page = await browser.newPage();
     await page.goto("https://github.com/team", { waitUntil: "domcontentloaded" });
   }, 15000);
-
-  afterEach(async () => {
-    await page.close();
-  });
 
   test("Github home page title after header link click", async () => {
     const expected = "GitHub · Change is constant";
@@ -39,13 +42,6 @@ describe("Github page tests", () => {
 });
 
 describe("Github other pages tests", () => {
-  beforeEach(async () => {
-    page = await browser.newPage();
-  }, 15000);
-
-  afterEach(async () => {
-    await page.close();
-  });
 
   test("Github Features page has correct title", async () => {
     await page.goto("https://github.com/features", { waitUntil: "domcontentloaded" });
